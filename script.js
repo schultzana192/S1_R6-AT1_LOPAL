@@ -1,28 +1,57 @@
-let numero = [];
+let persona = [];
 
-for (let i = 0; i < 5; i++) {
-    let entrada
+for (let i = 0; i < 3; i++) {
+    let nome;
 
-    while (true) {
-        entrada = prompt("Digite o número");
+    while (true){
+        nome = prompt("Digite o nome do personagem");
 
-        if (isNaN(entrada)) {
-            alert("você não digitou um número");
+        if (nome.trim() == "") {
+            alert("nome invalido");
+     }else {
+        break; 
+     } 
+    }
+        
+   let obra; 
+
+    while (true){
+        obra = prompt("coloque o nome da obra");
+
+        if (obra.trim() == "") {
+            alert("nome da obra invalido");
         } else {
             break;
         }
-    } 
+    }
 
-    numero[i] = {
-        valor: Number(entrada)
+    let tipo;
+
+    while (true){
+        tipo = prompt("coloque o tipo da obra(filme/série/jogo)");
+
+        if (tipo.trim() == "") {
+            alert("tipo invalido");
+        } else {
+            break;
+        }
+    }
+
+    persona[i] = {
+        nomePersona: nome,
+        obraNome: obra,
+        tipoObra: tipo
     }
 }
 
 
-let mensagem = "Digite os números: \n\n";
+let mensagem = "=== TIPOS ===\n\n";
 
-for (let i = 0; i < numero.length; i++) {
-    mensagem += `${i + 1}º número: ${numero[i].valor}\n`;
+for (let i = 0; i < persona.length; i++) {
+    mensagem += "nome: "+persona[i].nomePersona + "\n";
+    mensagem += "obra: "+persona[i].obraNome + "\n";
+    mensagem += "tipo: "+persona[i].tipoObra + "\n";
     mensagem += "------------------\n";
+
 }
 alert(mensagem);
